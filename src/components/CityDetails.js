@@ -12,7 +12,43 @@ const CityDetails = () => {
 return(
  <>
   <h2>{city.nombre}<img src={city.imagen} alt ={city.nombre}></img></h2>
- 
+  <Table striped bordered hover responsive>
+    <thead>
+        <tr>
+          {city.fechas.map((entry,index)=>
+            <th key={index}>{entry.fecha}</th>
+          
+          )}
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+          {city.fechas.map((entry,index)=>
+            <td key={index}>{entry.temperatura.maxima} - {entry.temperatura.minima}<strong>Cº</strong></td>
+          )}
+        </tr>
+         <tr>
+          {city.fechas.map((entry,index)=>
+            <td key={index}>{entry.viento.velocidad}<strong> Km/h</strong></td>
+          )}
+        </tr>
+          <tr>
+          {city.fechas.map((entry,index)=>
+            <td key={index}><strong>% LLuvias:{entry.lluvia}</strong></td>
+          )}
+        </tr>
+          <tr>
+          {city.fechas.map((entry,index)=>
+            <td key={index}><strong>Salida: {entry.sol.salida}-Puesta: {entry.sol.puesta}</strong></td>
+          )}
+        </tr>
+    </tbody>
+
+
+
+
+
+  </Table>
  
  
  </>

@@ -25,7 +25,7 @@ function App() {
         <div className='container mt-4'>
           <Routes>
             <Route path='/' element={<WeatherCarrousel />}></Route>
-          <Route path='/ciudad/:nombre' element={<CityDetails />}></Route>
+            <Route path='/ciudad/:nombre' element={<CityDetails />}></Route>
           </Routes>
         </div>
       </Router>

@@ -2,10 +2,10 @@ import React from 'react';
 import {Carousel,Card,Button} from 'react-bootstrap';
 import {useContext} from 'react';
 import {WeatherContext} from '../context/WeatherContext.js';
-
+import CityList from '../components/CityList.js';
 const WeatherCarrousel = () => {
-    const {weather,setSelectedCity} = useContext(WeatherContext);
-    const city = Array.isArray(weather) ? weather.find((c) => c.nombre === setSelectedCity):null;
+    const {weather,setSelectedCity,selectedCity} = useContext(WeatherContext);
+    const city = Array.isArray(weather) ? weather.find((c) => c.nombre === selectedCity) : weather[0];
     if (!city) return null;
     return(
       <>
@@ -13,7 +13,7 @@ const WeatherCarrousel = () => {
       {city.fechas.map((entry,idx)=>
         <Carousel.Item key={idx}>
           <Card className='text-center'>
-            <Card.Img variant='top' src={city.imagen} alt={city.nombre}></Card.Img>
+            <Card.Img variant='top' style= {{maxHeight:"200px", objectFit:"cover"}} src={city.imagen} alt={city.nombre}></Card.Img>
               <Card.Body>
               <Card.Title>{city.nombre} - {entry.fecha}</Card.Title>
               <Card.Text>
@@ -25,7 +25,7 @@ const WeatherCarrousel = () => {
       )}
       </Carousel>
       <h3 className='mt-4'><strong>Seleccionar Ciudad</strong></h3>
-
+              <CityList />
 
       </>
 

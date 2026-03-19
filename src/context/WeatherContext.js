@@ -1,8 +1,10 @@
 import react from'react-bootstrap';
-import { Children, createContext, useEffect, useState } from 'react';
+import { children, createContext, useEffect, useState } from 'react';
 import weatherdata from '../data/weather.json';
 
+//creacion del contexto
 export const WeatherContext = createContext();
+//creacion del provider
 export const WeatherProvider = ({children}) => {
   const [weather, setWeather]=useState([]);
   const [selectedCity, setSelectedCity] = useState(null);

@@ -21,7 +21,8 @@ function App() {
       </header>
 
     </div>
-    
+     {/*El WeatherProvider envuelve a toda la aplicación para que cualquier componente pueda acceder al contexto del clima y sus funciones. El Router envuelve a los componentes que necesitan acceso a las rutas, como el Navbar y las páginas de WeatherCarrousel y CityDetails. */}
+
     <WeatherProvider>
       <Router>
         <Navbar />

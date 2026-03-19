@@ -6,7 +6,7 @@ import {Table} from 'react-bootstrap';
 
 const CityDetails = () => {
     const {nombre} = useParams();
-    const {weather,selectedCity} = useContext(WeatherContext);
+    const {weather} = useContext(WeatherContext);
     const city = weather.find((c) => c.nombre === nombre);
     if (!city) return <p><strong>Ciudad No Encontrada</strong></p>
 return(

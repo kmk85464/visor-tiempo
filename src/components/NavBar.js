@@ -12,7 +12,7 @@ const NavBar = () => {
     
     return(
       <nav className='navbar navbar-expand-lg navbar-dark bg-dark'>
-        <Link className='navbar-brand ms-3' to ='/'> <strong>Tiempo</strong></Link>
+        <Link className='navbar-brand mt-2 p-1' to ='/'> <strong>Tiempo</strong></Link>
            {/* 🔹 Botón toggler para móvil */}
         <button
           className="navbar-toggler"
